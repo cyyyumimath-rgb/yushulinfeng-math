@@ -19,7 +19,7 @@ export const visualCases: CaseInfo[] = [
   {id:"pyramid", title:"四棱锥中的平行问题", topic:"立体几何", question:"给定一条底边，能在指定侧面内作出与它平行的直线吗？", note:"resource-solid-geometry"},
   {id:"cylinder-section", title:"圆柱体的截面", topic:"立体几何", question:"转动装水的密闭圆柱，水面的真实形状怎样随倾角改变？", note:"resource-solid-geometry"},
   {id:"conic-definitions", title:"圆锥曲线的定义", topic:"解析几何", question:"同一条曲线，怎样用焦点、准线或圆锥的截平面来确定？", note:"resource-analytic-geometry"},
-  {id:"polar", title:"圆锥曲线的极点与极线", topic:"解析几何", question:"拖动极点，观察它的极线、切点与曲线之间的关系。", note:"resource-analytic-geometry", exam:"gaokao-2015-ii-science-20"},
+  {id:"polar", title:"圆锥曲线的极点与极线", topic:"解析几何", question:"极点怎样确定极线？拖动弦端点，观察调和分割、对合与动弦过定点。", note:"resource-analytic-geometry", exam:"gaokao-2015-ii-science-20"},
   {id:"drawing", title:"立体几何的纸笔画法", topic:"立体几何", question:"从第一笔开始，怎样把空间的方向和遮挡关系准确地画在纸上？", note:"resource-solid-geometry"},
   {id:"counting", title:"看得见的排列组合", topic:"排列组合", question:"拖动队员、移动隔板或画一条路径，检验每种计数方法究竟在数什么。", note:"resource-probability"},
   {id:"tangent", title:"抛物线的切线", topic:"函数与导数", question:"沿抛物线移动切点。切点经过原点时，斜率的符号如何改变？", note:"resource-functions", exam:"gaokao-2016-i-science-21"},
