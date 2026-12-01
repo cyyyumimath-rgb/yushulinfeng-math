@@ -9,9 +9,10 @@ import "./counting-lab.css";
 const Basics=lazy(()=>import("./counting-basics"));
 const Sets=lazy(()=>import("./counting-sets"));
 const Patterns=lazy(()=>import("./counting-patterns"));
+const RectangleColoringLab=lazy(()=>import("./rectangle-coloring-lab"));
 const topics=[
  {group:"排队与选取",list:[["bundle","捆绑法"],["gaps","插空法"],["choose-order","排列与组合"],["first-digit","特殊位置优先"],["relative-order","定序问题"],["hats","错位排列"],["round-table","圆排列"],["displace","有限位移排列"]]},
- {group:"分配与分类",list:[["bars","隔板法"],["sum-product","分类加法与分步乘法"],["groups","分组与分配"],["boxes","球入盒子"],["inclusion","容斥原理"],["complement","分类与补集"],["bijection","一一对应"]]},
+ {group:"分配与分类",list:[["bars","隔板法"],["sum-product","分类加法与分步乘法"],["rectangle-coloring","矩形边染色"],["groups","分组与分配"],["boxes","球入盒子"],["inclusion","容斥原理"],["complement","分类与补集"],["bijection","一一对应"]]},
  {group:"路径与递推",list:[["paths","网格路径"],["catalan","卡特兰数"],["tiling","铺砖递推"],["pascal","杨辉三角与组合恒等式"],["coins","硬币与母函数"]]},
 ];
 const basicIds=["choose-order","sum-product","first-digit","relative-order","round-table"];
@@ -132,5 +133,5 @@ export default function CountingLab(){
    <label className="ct-mobile-nav">选择方法<select value={m} onChange={e=>{location.hash="visual/counting?method="+e.target.value;}}>{topics.map(group=><optgroup key={group.group} label={group.group}>{group.list.map(([id,label])=><option key={id} value={id}>{label}</option>)}</optgroup>)}</select></label>
    {topics.map(group=><div className="ct-navgroup" key={group.group}><strong>{group.group}</strong>{group.list.map(([id,label])=><a href={"#visual/counting?method="+id} key={id} aria-current={id===m?"page":undefined}>{label}</a>)}</div>)}
    <button className="ct-share" onClick={share}>复制本专题链接</button>{copied&&<small role="status">{copied}</small>}
- </nav><div className="ct-current"><Suspense fallback={<p role="status">正在加载计数实验…</p>}>{core?<Workshop key={m} m={core.id}/>:basicIds.includes(m)?<Basics key={m} method={m}/>:setIds.includes(m)?<Sets key={m} method={m}/>:<Patterns key={m} method={m}/>}</Suspense></div></section>;
+ </nav><div className="ct-current"><Suspense fallback={<p role="status">正在加载计数实验…</p>}>{core?<Workshop key={m} m={core.id}/>:basicIds.includes(m)?<Basics key={m} method={m}/>:setIds.includes(m)?<Sets key={m} method={m}/>:m==="rectangle-coloring"?<RectangleColoringLab/>:<Patterns key={m} method={m}/>}</Suspense></div></section>;
 }

@@ -1,0 +1,79 @@
+.rc-proof {
+  color: #223f37;
+  min-width: 0;
+}
+
+.rc-proof .rc-proof-header,
+.rc-proof .rc-proof-steps {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  flex-wrap: wrap;
+}
+
+.rc-proof .rc-proof-header {
+  justify-content: space-between;
+  gap: .7rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid #dce4df;
+}
+
+.rc-proof .rc-proof-header h3 { margin: 0; }
+.rc-proof h4 { font-weight: 650; font-size: 1.05rem; margin: 1.1rem 0 .45rem; }
+.rc-proof p { font-size: 1rem; line-height: 1.75; margin: .45rem 0; }
+
+.rc-proof .rc-proof-steps button {
+  padding: .35rem .65rem;
+  border-radius: .4rem;
+  font: inherit;
+  font-size: .875rem;
+  color: #315546;
+  border: 1px solid #c9d8cf;
+  background: white;
+  cursor: pointer;
+}
+.rc-proof .rc-proof-steps button[aria-pressed="true"] {
+  color: white;
+  background: #275c48;
+  border-color: #275c48;
+}
+
+.rc-proof .rc-proof-circuit {
+  display: inline-flex;
+  gap: .9rem;
+  flex-wrap: wrap;
+  margin-top: .65rem;
+}
+.rc-proof .rc-proof-stop { display: grid; text-align: center; gap: .2rem; }
+.rc-proof .rc-proof-stop span { font-size: .875rem; color: #52635b; }
+.rc-proof .rc-proof-stop b { font-size: .9rem; padding: 0 .35rem .15rem; }
+.rc-proof .rc-proof-stop b[data-color="红"] { color: #a53936; border-bottom: 3px solid #bf4844; }
+.rc-proof .rc-proof-stop b[data-color="蓝"] { color: #285d96; border-bottom: 3px dashed #3475ab; }
+
+.rc-proof .rc-proof-caption { font-size: .875rem; color: #566a61; margin: .45rem 0; }
+.rc-proof .rc-proof-equation {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding: .7rem .9rem;
+  color: #214f3d;
+  background: #eff5ef;
+  border-left: 3px solid #57936f;
+}
+.rc-proof .rc-proof-equation > span:first-child { font-size: .875rem; }
+.rc-proof .rc-proof-summary { margin-top: .85rem; }
+.rc-proof .rc-proof-summary > div {
+  display: grid;
+  grid-template-columns: minmax(5em, .8fr) minmax(7em, 1.5fr) minmax(5em, 1fr);
+  align-items: baseline;
+  gap: .25rem;
+  padding: .45rem 0;
+  border-bottom: 1px solid #dce4df;
+  font-size: .9rem;
+}
+@media (max-width: 400px) {
+  .rc-proof .rc-proof-summary > div { grid-template-columns: auto 1fr; }
+  .rc-proof .rc-proof-summary .math-formula { grid-column: 2; }
+}
