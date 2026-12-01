@@ -1,0 +1,39 @@
+.pc-cases { min-width:0; color:#233f35; }
+.pc-picker,.pc-actions {display:flex; flex-wrap:wrap; gap:.5rem;}
+.pc-picker {margin:0 0 .9rem;}
+.pc-intro>span,.pc-measure small {font-size:.78rem; color:#567164; letter-spacing:.025em;}
+.pc-cases .pc-intro h3 {margin:.22rem 0 .5rem; font-size:clamp(1.1rem,2.3vw,1.5rem); line-height:1.5;}
+.pc-cases details summary {cursor:pointer; font-weight:600;}
+.pc-cases .pc-question {font-size:.88rem; margin-bottom:1.1rem;}
+.pc-cases .pc-question p {margin:.45rem 0 0; line-height:1.85;}
+.pc-layout {display:grid; grid-template-columns:minmax(0,1.45fr) minmax(240px,.85fr); align-items:start; gap:clamp(.8rem,2vw,1.5rem);}
+.pc-cases figure {min-width:0; margin:0; background:#fafbf7; border:1px solid #d3ded6; border-radius:10px; overflow:hidden;}
+.pc-board {display:block; width:100%; height:auto; user-select:none; touch-action:none;}
+.pc-board .pc-handle {cursor:grab;}
+.pc-board .pc-handle:active {cursor:grabbing;}
+.pc-symbol {font:italic 17px KaTeX_Math,"Cambria Math",Georgia,serif;paint-order:stroke;stroke:#fafbf7;stroke-width:3px;stroke-linejoin:round;}
+.pc-cases figcaption {padding:.55rem .8rem; border-top:1px solid #d7e2da; flex-wrap:wrap; gap:.35rem .95rem; display:flex; font-size:.77rem; color:#475a50;}
+.pc-cases figcaption span {display:inline-flex; align-items:center; gap:.32rem;}
+.pc-cases figcaption i {width:1rem;height:2px;}
+.pc-inspect {min-width:0;}
+.pc-cases h4 {font-size:1rem; margin:0 0 .5rem; line-height:1.6;}
+.pc-cases .pc-inspect p {font-size:.9rem; line-height:1.78; margin:.32rem 0 .65rem;}
+.pc-slider {display:block; font-size:.85rem; font-weight:600; margin:.9rem 0 .35rem;}
+.pc-slider output {float:right; font-variant-numeric:tabular-nums;}
+.pc-slider input {display:block; width:100%; margin:.25rem 0; accent-color:#1f775e;}
+.pc-check {font-size:.85rem; margin:.35rem 0 .7rem;}
+.pc-check label {display:inline-flex; align-items:center; gap:.34rem;}
+.pc-check input {width:auto; accent-color:#1f775e;}
+.pc-actions button,.pc-picker button {cursor:pointer; color:#305d49; border:1px solid #bdd0c4; background:#f7f9f4; border-radius:7px; padding:.39rem .64rem; font:inherit; font-size:.85rem;}
+.pc-picker button[aria-pressed=true] {background:#285643; color:white;}
+.pc-actions button:disabled {opacity:.44; cursor:default;}
+.pc-measure {border-left:3px solid #b56b49; padding:.35rem .6rem; margin:.9rem 0 .5rem; background:#f8f5ed; overflow-x:auto;}
+.pc-measure small {display:block; margin-bottom:.21rem;}
+.pc-cases .pc-measure .katex {font-size:.95em;}
+.pc-cases .pc-inspect .pc-note {font-size:.78rem; color:#56675f;}
+.pc-cases .pc-derivation {margin-top:1rem; padding:.75rem 0 0; border-top:1px solid #d0dcd2;}
+.pc-proof {font-size:.94rem; line-height:1.85; max-width:58rem;}
+.pc-proof .math-display {display:block; max-width:100%;overflow-x:auto;overflow-y:hidden;}
+.pc-proof p {margin:.3rem 0 .6rem;}
+.pc-proof h4 {margin:.85rem 0 .35rem;}
+@media (max-width:760px) {.pc-layout {grid-template-columns:minmax(0,1fr);}.pc-cases .pc-inspect p {margin:.22rem 0 .5rem;}}

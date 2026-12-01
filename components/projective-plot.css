@@ -1,0 +1,20 @@
+.pgeo-figure {margin:0; min-width:0; overflow:hidden; border:1px solid #ccdad7; border-radius:14px; background:#fff;}
+.pgeo-figure svg {display:block; width:100%; height:auto; touch-action:pan-y; user-select:none; -webkit-user-select:none;}
+.pgeo-figure [data-grab] {touch-action:none; cursor:grab;}
+.pgeo-figure [data-grab="curve"] {cursor:crosshair;}
+.pgeo-figure svg:active [data-grab] {cursor:grabbing;}
+.pgeo-axis path {stroke:#91a5a3; stroke-width:1.2; fill:none;}
+.pgeo-axis text {font:12px KaTeX_Main, Georgia, serif; fill:#687d7f; paint-order:stroke; stroke:#f7faf9; stroke-width:3px; stroke-linejoin:round;}
+.pgeo-axis .pgeo-axis-name {font:italic 17px KaTeX_Math, Georgia, serif; fill:#4e686a;}
+.pgeo-figure .pgeo-point-name {font:italic 19px KaTeX_Math, Georgia, serif; paint-order:stroke; stroke:#f7faf9; stroke-width:4px; stroke-linejoin:round;}
+.pgeo-figure figcaption {border-top:1px solid #dce6e1; padding:10px 14px; font-size:14px; line-height:1.55; color:#445d61;}
+.pgeo-key {display:flex; flex-wrap:wrap; align-items:center; gap:5px 16px;}
+.pgeo-key span {display:inline-flex; align-items:center; gap:6px;}
+.pgeo-swatch {display:inline-block; width:17px; border-top:2px solid;}
+.pgeo-chord {border-color:#08796e;}
+.pgeo-polar {border-color:#78579c; border-top-style:dashed;}
+.pgeo-history {border-color:#698e93;}
+.pgeo-fixed {width:9px; height:9px; box-sizing:border-box; border:2px solid #78579c; border-radius:50%;}
+.pgeo-note {color:#7e4140; margin-top:5px;}
+.pgeo-drag-hint {margin-top:4px; color:#587174; font-size:13px;}
+.pgeo-drag-hint i {font-family:KaTeX_Math, Georgia, serif;}

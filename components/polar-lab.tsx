@@ -3,7 +3,9 @@
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Formula } from "./math-text";
 import { contactPoints, joining, polarLine, secantConstruction, visibleSegment, type ConicKind, type Line, type XY } from "./polar-lab-geometry";
+import ProjectiveLab from "./projective-lab";
 import "./polar-lab.css";
+import "./projective-lab.css";
 
 const W=520, H=340, scale=49, xmax=W/(2*scale), ymax=H/(2*scale);
 const names:Record<ConicKind,string>={ellipse:"椭圆",hyperbola:"双曲线",parabola:"抛物线"};
@@ -72,7 +74,7 @@ function ConstructionDrawing({c,step,zoom}:{c:NonNullable<ReturnType<typeof seca
     })}</g>;
 }
 
-export default function PolarLab() {
+function BasicPolarLab() {
   const gid=useId().replace(/[^a-zA-Z0-9_-]/g,"")+"polar";
   const svg=useRef<SVGSVGElement>(null);
   const [kind,setKind]=useState<ConicKind>("ellipse"), [size,setSize]=useState(2);
@@ -173,4 +175,30 @@ export default function PolarLab() {
     </div><p>点击或拖动图面可移动极点。每个网格边长为 <Formula tex="1"/>。</p>
     </div>
   </section>;
+}
+
+
+type PolarMode = "basic" | "advanced";
+
+export default function PolarLab({initialMode="basic"}:{initialMode?:PolarMode}) {
+  const [mode,setMode]=useState<PolarMode>(initialMode);
+  return <div className="pj-shell">
+    <div className="pj-mast">
+      <div className="pj-brand">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="#176b61"/>
+          <g fill="none" stroke="#fff" strokeWidth="1.4">
+            <ellipse cx="19" cy="21" rx="11.5" ry="7.5" transform="rotate(-30 19 21)"/>
+            <path d="M6 29 30 9 24 33" opacity=".84"/>
+          </g><circle cx="30" cy="9" r="2.1" fill="#ffba77"/>
+        </svg>
+        <strong>钰数临风</strong><span>数学实验室</span>
+      </div>
+      <nav className="pj-mode" aria-label="实验模式">
+        <button type="button" aria-pressed={mode==="basic"} onClick={()=>setMode("basic")}>基础作图</button>
+        <button type="button" aria-pressed={mode==="advanced"} onClick={()=>setMode("advanced")}>射影进阶</button>
+      </nav>
+    </div>
+    {mode==="basic"?<BasicPolarLab/>:<ProjectiveLab/>}
+  </div>;
 }
